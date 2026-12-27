@@ -1,12 +1,14 @@
-# How often did Jev find all the diagnoses in a fictional case?
+# Testing a new AI decision model on mental health cases
 
-If a case has two diagnoses in the answer key and an AI tool finds one, should that count as correct?
+When TypeSafe [introduced Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev), I wanted to see whether it could make large-scale psychology research more affordable. Jev takes a piece of text and scores the choices you give it. For a researcher sorting thousands of case descriptions, that’s often the whole task.
 
-I tested TypeSafe’s Jev on MentalBench, a collection of fictional mental health cases. I kept variations of the same case together so that examples used to develop the test stayed separate from the final evaluation.
+I ran **49,500 classifications for about $17** in estimated API costs. I gave Jev each of 24,750 fictional MentalBench cases twice. Once it chose from the four options in the original question. The other time it had to consider all 23 diagnoses in the dataset.
 
-Given four choices, Jev matched the full answer key on **62.8% of 22,785 test cases**. On one group of cases with two expected diagnoses, its first choice matched one of them 95.5% of the time. It got the complete set right only 32.4% of the time.
+## How well did it work?
 
-These scores measure agreement with fictional case labels. They don’t establish diagnostic accuracy with patients.
+I kept related versions of each case together and fixed the prompts before running the final test. With four options, Jev matched the complete answer key on **62.8% of 22,785 held-out cases**. That fell within the range reported for leading non-reasoning models in a separate MentalBench evaluation. The studies used different testing conditions, so we can’t rank the models directly.
+
+The scoring rule made a big difference. In cases with two expected diagnoses, Jev’s first choice matched one of them 95.5% of the time. It got the complete set right only 32.4% of the time. These results tell us how well Jev matched fictional case labels. Clinical accuracy with patients remains untested.
 
 ## How I scored the test
 
