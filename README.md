@@ -1,6 +1,8 @@
-# Testing a new AI decision model on mental health cases
+# What could a low-cost AI decision model do for mental health research?
 
-When TypeSafe [introduced Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev), I wanted to see whether it could make large-scale psychology research more affordable. Jev takes a piece of text and scores the choices you give it. For a researcher sorting thousands of case descriptions, that’s often the whole task.
+[TypeSafe’s Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) was one of the first general-purpose decision models I’d seen that looked capable enough to handle complex questions at a fraction of the cost of asking a chatbot. You give it a question and a set of possible answers, and it scores all the choices at once.
+
+I wanted to know what that combination of capability and cost could open up for psychology researchers. Could I run tens of thousands of mental health cases through Jev on a small budget and still get results comparable to those reported for leading language models?
 
 I ran **49,500 classifications for about $17** in estimated API costs. I gave Jev each of 24,750 fictional MentalBench cases twice. Once it chose from the four options in the original question. The other time it had to consider all 23 diagnoses in the dataset.
 
