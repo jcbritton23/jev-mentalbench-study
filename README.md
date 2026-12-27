@@ -1,8 +1,14 @@
-# Jev on MentalBench
+# How often did Jev find all the diagnoses in a fictional case?
 
-A small independent evaluation of TypeSafe's Jev classifier on MentalBench, a benchmark of synthetic mental-health case descriptions. The repository contains the protocol, prompts, analysis code, split manifests, and human-readable reports. The complete machine-readable result bundle is linked below. The MentalBench dataset itself is not included.
+If a case has two diagnoses in the answer key and an AI tool finds one, should that count as correct?
 
-## Main result
+I tested TypeSafe’s Jev on MentalBench, a collection of fictional mental health cases. I kept variations of the same case together so that examples used to develop the test stayed separate from the final evaluation.
+
+Given four choices, Jev matched the full answer key on **62.8% of 22,785 test cases**. On one group of cases with two expected diagnoses, its first choice matched one of them 95.5% of the time. It got the complete set right only 32.4% of the time.
+
+These scores measure agreement with fictional case labels. They don’t establish diagnostic accuracy with patients.
+
+## How I scored the test
 
 The frozen holdout contained 22,785 cases from 673 reconstructed source groups, or 92.06% of the 24,750-case dataset. The development/exploration partition contained 1,965 cases from 107 groups, or 7.94%. Related variants were assigned together by reconstructed source group. The split is documented in [the audit](docs/AUDIT.md) and [the manifests](data/processed/).
 
